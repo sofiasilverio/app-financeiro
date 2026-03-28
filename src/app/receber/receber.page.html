@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar color="tertiary">
+    <ion-title>Contas a Receber</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+
+  <ion-item>
+    <ion-input placeholder="Cliente" [(ngModel)]="cliente"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input type="date" placeholder="Vencimento" [(ngModel)]="vencimento"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input type="date" placeholder="Recebimento" [(ngModel)]="recebimento"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input type="number" placeholder="Valor" [(ngModel)]="valor"></ion-input>
+  </ion-item>
+
+ 
+  <ion-button expand="full" (click)="cadastrar()">Cadastrar</ion-button>
+  <ion-button expand="full" color="medium" (click)="limparFormulario()">Limpar</ion-button>
+
+  
+  <ion-list>
+    <ion-item *ngFor="let item of listaRecebimentos; let i = index">
+      <ion-label>
+        {{ item.cliente }} - {{ item.vencimento }} - {{ item.recebimento }} - R$ {{ item.valor }}
+      </ion-label>
+      <ion-button slot="end" color="danger" (click)="excluir(i)">Excluir</ion-button>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
